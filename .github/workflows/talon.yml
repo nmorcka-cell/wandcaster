@@ -50,7 +50,9 @@ jobs:
 
       - name: Collect screenshots
         if: always()
-        run: xcrun xcresulttool export attachments --path ui.xcresult --output-path shots || true
+        run: |
+          xcrun xcresulttool export attachments --path ui.xcresult --output-path shots || true
+          cp ~/Library/Logs/DiagnosticReports/Talon*.ips shots/ || true
 
       - name: Put the app and screenshots on the talon-build branch
         if: always()

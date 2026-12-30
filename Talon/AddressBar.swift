@@ -4,7 +4,6 @@ struct AddressBar: View {
     @Environment(Browser.self) private var browser
     let tab: BrowserTab
     @State private var text = ""
-    @State private var selection: TextSelection?
     @State private var isShowingShield = false
     @FocusState private var isEditing: Bool
 
@@ -30,7 +29,7 @@ struct AddressBar: View {
     private var field: some View {
         HStack(spacing: 0) {
             shield
-            TextField("Search Google or type a website", text: $text, selection: $selection)
+            TextField("Search Google or type a website", text: $text)
                 .focused($isEditing)
                 .keyboardType(.webSearch)
                 .textContentType(.URL)
@@ -49,7 +48,9 @@ struct AddressBar: View {
         .background(Color(.systemBackground), in: .capsule)
         .onChange(of: isEditing) { _, isEditing in
             showAddress()
-            selection = isEditing && !text.isEmpty ? TextSelection(range: text.startIndex..<text.endIndex) : nil
+            guard isEditing else { return }
+            // Waits for the whole address to be in the field. A TextSelection can outlive its text and crash.
+            Task { UIApplication.shared.sendAction(#selector(UIResponder.selectAll), to: nil, from: nil, for: nil) }
         }
         .onChange(of: tab.url, initial: true) {
             if !isEditing { showAddress() }
