@@ -49,7 +49,7 @@ struct AddressBar: View {
         .onChange(of: isEditing) { _, isEditing in
             showAddress()
             guard isEditing else { return }
-            // Waits for the whole address to be in the field. A TextSelection can outlive its text and crash.
+            // Waits for the whole address to be in the field.
             Task { UIApplication.shared.sendAction(#selector(UIResponder.selectAll), to: nil, from: nil, for: nil) }
         }
         .onChange(of: tab.url, initial: true) {
@@ -62,7 +62,7 @@ struct AddressBar: View {
         return Button("Ad Blocker", systemImage: isBlocking ? "checkmark.shield.fill" : "shield.slash") {
             isShowingShield = true
         }
-        .tint(isBlocking ? nil : .secondary)
+        .tint(isBlocking ? Color(.accent) : .secondary)
         .accessibilityValue(isBlocking ? "On" : "Off")
         .popover(isPresented: $isShowingShield) {
             ShieldPanel(tab: tab)

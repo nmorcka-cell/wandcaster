@@ -28,6 +28,11 @@ final class TalonUITests: XCTestCase {
         expectation(for: NSPredicate(format: "value == 'Off'"), evaluatedWith: shield)
         waitForExpectations(timeout: 10)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+        let closed = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.switches["Block on example.com"])
+        wait(for: [closed], timeout: 10)
+        app.webViews.links["Learn more"].tap()
+        let followed = expectation(for: NSPredicate(format: "value == 'iana.org'"), evaluatedWith: address)
+        wait(for: [followed], timeout: 30)
 
         app.buttons["New Tab"].tap()
         address.tap()
@@ -44,7 +49,8 @@ final class TalonUITests: XCTestCase {
 
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.buttons["Example Domain"].waitForExistence(timeout: 20) || app.buttons["example.com"].exists)
+        // A restored tab shows its site until it is opened.
+        XCTAssertTrue(app.buttons["iana.org"].waitForExistence(timeout: 20))
         snap("5-restored")
     }
 
