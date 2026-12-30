@@ -16,7 +16,9 @@ final class TalonUITests: XCTestCase {
         snap("1-start")
 
         address.tap()
-        address.typeText("example.com\n")
+        address.typeText("example.com")
+        snap("1b-typed")
+        address.typeText("\n")
         XCTAssertTrue(app.webViews.staticTexts["Example Domain"].waitForExistence(timeout: 30))
         XCTAssertEqual(address.value as? String, "example.com")
 

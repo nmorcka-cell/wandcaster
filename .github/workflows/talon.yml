@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -41,11 +41,6 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/Talon.app Payload/
           zip -qry Talon.ipa Payload
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Talon
-          path: Talon.ipa
-
       - name: Use the app on a simulated iPad
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 'iPad Pro 13' | grep -oE '[0-9A-F-]{36}')
@@ -57,9 +52,13 @@ jobs:
         if: always()
         run: xcrun xcresulttool export attachments --path ui.xcresult --output-path shots || true
 
-      - uses: actions/upload-artifact@v4
+      - name: Put the app and screenshots on the talon-build branch
         if: always()
-        with:
-          name: screenshots
-          path: shots
-          if-no-files-found: ignore
+        run: |
+          mkdir out
+          cp -R Talon.ipa shots out/ || true
+          cd out
+          git init -q -b talon-build
+          git add -A
+          git -c user.name=build -c user.email=actions@users.noreply.github.com commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" talon-build
