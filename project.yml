@@ -47,6 +47,7 @@ targets:
     dependencies: [{ target: Talon }]
     settings:
       GENERATE_INFOPLIST_FILE: YES
+      SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
       PRODUCT_BUNDLE_IDENTIFIER: com.nmorcka.talon.uitests
       TARGETED_DEVICE_FAMILY: "1,2"
 schemes:
