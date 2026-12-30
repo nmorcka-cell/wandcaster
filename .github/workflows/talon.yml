@@ -1,0 +1,65 @@
+name: Build Talon
+
+on:
+  push:
+    branches: [talon-browser]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Make the ad block rules from today's lists
+        run: |
+          curl -sSfL --retry 3 https://easylist.to/easylist/easylist.txt -o easylist.txt
+          curl -sSfL --retry 3 https://easylist.to/easylist/easyprivacy.txt -o easyprivacy.txt
+          cd Rules
+          cargo test --release
+          cargo run --release -- ../easylist.txt ../Talon/Ads.json
+          cargo run --release -- ../easyprivacy.txt ../Talon/Trackers.json
+
+      - name: Check the rules in WebKit
+        run: |
+          swiftc -parse-as-library Checks/Check.swift Talon/Address.swift -o check
+          ./check
+
+      - name: Build the .ipa
+        run: |
+          brew install xcodegen
+          xcodegen
+          set -o pipefail
+          xcodebuild build -project Talon.xcodeproj -scheme Talon -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} | grep -E 'error:|warning:|BUILD'
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Talon.app Payload/
+          zip -qry Talon.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Talon
+          path: Talon.ipa
+
+      - name: Use the app on a simulated iPad
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 'iPad Pro 13' | grep -oE '[0-9A-F-]{36}')
+          set -o pipefail
+          xcodebuild test -project Talon.xcodeproj -scheme Talon -destination "id=$DEVICE" \
+            -derivedDataPath build -resultBundlePath ui.xcresult | grep -E 'error:|Test Case|TEST'
+
+      - name: Collect screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path ui.xcresult --output-path shots || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+          if-no-files-found: ignore

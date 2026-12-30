@@ -1,0 +1,11 @@
+Rules/target/
+*.xcodeproj/
+Info.plist
+Talon/Ads.json
+Talon/Trackers.json
+easylist.txt
+easyprivacy.txt
+build/
+Payload/
+*.ipa
+check

@@ -1,0 +1,57 @@
+name: Talon
+options:
+  bundleIdPrefix: com.nmorcka
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+  SWIFT_APPROACHABLE_CONCURRENCY: YES
+  CODE_SIGNING_ALLOWED: NO
+targets:
+  Talon:
+    type: application
+    platform: iOS
+    sources: [Talon]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nmorcka.talon
+      MARKETING_VERSION: "1.0"
+      TARGETED_DEVICE_FAMILY: "1,2"
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Lets people open sites that still use plain http.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        # Shows downloads in the Files app.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSCameraUsageDescription: Websites you allow can use the camera.
+        NSMicrophoneUsageDescription: Websites you allow can use the microphone.
+        NSLocationWhenInUseUsageDescription: Websites you allow can use your location.
+        NSPhotoLibraryAddUsageDescription: Saves pictures from websites to your photos.
+  TalonUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Checks/TalonUITests.swift]
+    dependencies: [{ target: Talon }]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.nmorcka.talon.uitests
+      TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  Talon:
+    build:
+      targets: { Talon: all }
+    test:
+      targets: [TalonUITests]
