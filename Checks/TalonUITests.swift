@@ -16,10 +16,9 @@ final class TalonUITests: XCTestCase {
         snap("1-start")
 
         address.tap()
-        address.typeText("example.com")
-        snap("1b-typed")
-        address.typeText("\n")
-        XCTAssertTrue(app.webViews.staticTexts["Example Domain"].waitForExistence(timeout: 30))
+        address.typeText("example.com\n")
+        let words = NSPredicate(format: "label CONTAINS 'documentation examples'")
+        XCTAssertTrue(app.webViews.staticTexts.matching(words).firstMatch.waitForExistence(timeout: 30))
         XCTAssertEqual(address.value as? String, "example.com")
 
         shield.tap()

@@ -8,6 +8,7 @@ struct TalonApp: App {
         WindowGroup {
             BrowserView()
                 .environment(browser)
+                .tint(Color(.accent))
                 .task { await browser.adBlocker.prepare() }
         }
     }

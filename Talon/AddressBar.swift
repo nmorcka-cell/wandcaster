@@ -12,15 +12,12 @@ struct AddressBar: View {
         HStack(spacing: 4) {
             Button("Back", systemImage: "chevron.left") { tab.webView.goBack() }
                 .disabled(!tab.canGoBack)
-                .frame(width: 44, height: 44)
             Button("Forward", systemImage: "chevron.right") { tab.webView.goForward() }
                 .disabled(!tab.canGoForward)
-                .frame(width: 44, height: 44)
             field
             ShareLink(item: tab.url ?? Address.home)
-                .frame(width: 44, height: 44)
         }
-        .labelStyle(.iconOnly)
+        .buttonStyle(IconButtonStyle())
         .padding(.horizontal, 8)
         .padding(.bottom, 6)
         .background {
@@ -44,10 +41,8 @@ struct AddressBar: View {
                 .accessibilityIdentifier("address")
             if tab.isLoading {
                 Button("Stop", systemImage: "xmark") { tab.webView.stopLoading() }
-                    .frame(width: 44, height: 44)
             } else {
                 Button("Reload", systemImage: "arrow.clockwise", action: tab.reload)
-                    .frame(width: 44, height: 44)
                     .keyboardShortcut("r")
             }
         }
@@ -66,8 +61,7 @@ struct AddressBar: View {
         return Button("Ad Blocker", systemImage: isBlocking ? "checkmark.shield.fill" : "shield.slash") {
             isShowingShield = true
         }
-        .foregroundStyle(isBlocking ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-        .frame(width: 44, height: 44)
+        .tint(isBlocking ? nil : .secondary)
         .accessibilityValue(isBlocking ? "On" : "Off")
         .popover(isPresented: $isShowingShield) {
             ShieldPanel(tab: tab)

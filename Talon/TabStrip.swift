@@ -19,9 +19,7 @@ struct TabStrip: View {
                 }
             }
             Button("New Tab", systemImage: "plus") { browser.open(Address.home) }
-                .labelStyle(.iconOnly)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
+                .buttonStyle(IconButtonStyle())
                 .keyboardShortcut("t")
         }
         .padding(.horizontal, 8)
@@ -51,17 +49,15 @@ private struct TabPill: View {
                     .frame(maxHeight: .infinity)
                     .contentShape(.rect)
             }
+            .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
             Button("Close \(name)", systemImage: "xmark") { browser.close(tab) }
-                .labelStyle(.iconOnly)
+                .buttonStyle(IconButtonStyle())
                 .font(.caption.bold())
-                .foregroundStyle(.secondary)
-                .frame(width: 40, height: 40)
-                .contentShape(.rect)
+                .tint(.secondary)
                 .keyboardShortcut(isSelected ? KeyboardShortcut("w") : nil)
         }
-        .buttonStyle(.plain)
-        .frame(width: 200, height: 40)
+        .frame(width: 200, height: 44)
         .background(isSelected ? Color(.systemBackground) : .clear, in: .capsule)
     }
 }
