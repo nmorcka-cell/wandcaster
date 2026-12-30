@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B7280DEA-8D5A-496C-B84F-F991F229C2BA",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "40887C4F-FF5C-4335-BECD-DEABD437FB30.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "5-restored_0_30ABB5AB-D278-416B-9A83-B7FCC81083BD.png",
+        "timestamp" : 1798604548.426
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B7280DEA-8D5A-496C-B84F-F991F229C2BA",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "51ADE848-BF4F-423B-8EB8-907B797625FF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "4-error_0_3D08689C-EBC2-47CD-B2AE-88FAAFCCD424.png",
+        "timestamp" : 1798604537.162
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B7280DEA-8D5A-496C-B84F-F991F229C2BA",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "4C513917-4961-482E-8814-6300B237C821.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-search_0_A7579E45-0DD8-453A-AAE0-3F83146EB83A.png",
+        "timestamp" : 1798604530.643
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B7280DEA-8D5A-496C-B84F-F991F229C2BA",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "1C094C18-D619-4BB3-9490-F1CB4232AFD6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-shield_0_FC7B3BD4-F480-4133-AC97-8B1A7678B482.png",
+        "timestamp" : 1798604505.275
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B7280DEA-8D5A-496C-B84F-F991F229C2BA",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "FD69B927-2761-4C4B-95B3-1A04AEEAC57C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-start_0_58212097-CAE7-4C66-B4B7-31F3DC270D83.png",
+        "timestamp" : 1798604490.006
+      }
+    ],
+    "testIdentifier" : "TalonUITests/testBrowsing()",
+    "testIdentifierURL" : "test://com.apple.xcode/Talon/TalonUITests/TalonUITests/testBrowsing"
+  }
+]
